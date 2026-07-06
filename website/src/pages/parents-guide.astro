@@ -1,0 +1,22 @@
+---
+import Layout from "../layouts/Layout.astro";
+
+const parentsGuideUrl =
+    "https://docs.google.com/document/d/1yA_2-D-9nMCIa_vpEU_XzokV252qzyPP_Szm69B-DQU/edit?usp=drive_web&ouid=101636374723095771591";
+---
+
+<Layout>
+    <meta http-equiv="refresh" content={`0; url=${parentsGuideUrl}`} slot="head" />
+    <link rel="canonical" href={parentsGuideUrl} slot="head" />
+    <script is:inline define:vars={{ parentsGuideUrl }}>
+        window.location.replace(parentsGuideUrl);
+    </script>
+
+    <main class="min-h-screen flex items-center justify-center px-6 text-center">
+        <a
+            href={parentsGuideUrl}
+            class="text-3xl px-6 py-3 bg-[#3B312F] text-[#FEAB01] rounded striped hover:scale-105 transition duration-150"
+            >Open Parents Guide</a
+        >
+    </main>
+</Layout>
