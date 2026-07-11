@@ -1,0 +1,57 @@
+date,day_label,start,end,title,category
+2026-07-14,"Arrival Day @ Frontier Tower (995 Market St, SF)",9:30,19:00,Check-in,logistics
+2026-07-14,"Arrival Day @ Frontier Tower (995 Market St, SF)",16:30,18:00,Project showcase,activity
+2026-07-14,"Arrival Day @ Frontier Tower (995 Market St, SF)",18:00,19:00,Opening Ceremony 🚀,ceremony
+2026-07-14,"Arrival Day @ Frontier Tower (995 Market St, SF)",19:00,20:00,Dinner,food
+2026-07-14,"Arrival Day @ Frontier Tower (995 Market St, SF)",19:00,20:30,Late check-in,logistics
+2026-07-14,"Arrival Day @ Frontier Tower (995 Market St, SF)",20:00,23:00,Hacking begins,hacking
+2026-07-14,"Arrival Day @ Frontier Tower (995 Market St, SF)",23:00,7:00,Quiet hours,quiet
+2026-07-15,Hack Day 1 @ Frontier Tower,0:00,3:00,Overnight hacking,hacking
+2026-07-15,Hack Day 1 @ Frontier Tower,7:30,10:00,Hardware desk,logistics
+2026-07-15,Hack Day 1 @ Frontier Tower,9:00,10:30,Breakfast,food
+2026-07-15,Hack Day 1 @ Frontier Tower,10:30,11:30,Idea demos,activity
+2026-07-15,Hack Day 1 @ Frontier Tower,11:30,14:00,Picnic,activity
+2026-07-15,Hack Day 1 @ Frontier Tower,14:00,22:30,Hardware desk,logistics
+2026-07-15,Hack Day 1 @ Frontier Tower,15:30,16:30,Workshop #1,workshop
+2026-07-15,Hack Day 1 @ Frontier Tower,17:30,18:30,Workshop #2,workshop
+2026-07-15,Hack Day 1 @ Frontier Tower,19:30,20:30,Dinner + lightning talks,food
+2026-07-15,Hack Day 1 @ Frontier Tower,20:30,21:30,Project demos,activity
+2026-07-15,Hack Day 1 @ Frontier Tower,23:00,7:00,Quiet hours,quiet
+2026-07-16,Hack Day 2: Ship It! @ Frontier Tower,8:00,18:30,Hardware desk,logistics
+2026-07-16,Hack Day 2: Ship It! @ Frontier Tower,9:00,10:30,Breakfast,food
+2026-07-16,Hack Day 2: Ship It! @ Frontier Tower,10:30,11:30,Workshop #3,workshop
+2026-07-16,Hack Day 2: Ship It! @ Frontier Tower,12:30,13:30,Lunch,food
+2026-07-16,Hack Day 2: Ship It! @ Frontier Tower,16:00,20:00,Final demos + voting 🏆,ceremony
+2026-07-16,Hack Day 2: Ship It! @ Frontier Tower,20:00,21:00,Dinner,food
+2026-07-16,Hack Day 2: Ship It! @ Frontier Tower,21:00,22:00,Closing Ceremony,ceremony
+2026-07-16,Hack Day 2: Ship It! @ Frontier Tower,22:00,22:30,Pack projects,logistics
+2026-07-16,Hack Day 2: Ship It! @ Frontier Tower,22:30,23:00,Karaoke 🎤,activity
+2026-07-16,Hack Day 2: Ship It! @ Frontier Tower,23:00,7:00,Quiet hours,quiet
+2026-07-17,Open Sauce Industry Day (San Mateo),7:30,8:00,Breakfast,food
+2026-07-17,Open Sauce Industry Day (San Mateo),8:00,9:30,Travel to Open Sauce,travel
+2026-07-17,Open Sauce Industry Day (San Mateo),9:30,10:30,Badge pickup,logistics
+2026-07-17,Open Sauce Industry Day (San Mateo),10:30,17:30,Booth setup + Industry Day,activity
+2026-07-17,Open Sauce Industry Day (San Mateo),17:30,18:00,Group meet-up,logistics
+2026-07-17,Open Sauce Industry Day (San Mateo),18:00,21:30,Preview Party 🎉,activity
+2026-07-17,Open Sauce Industry Day (San Mateo),20:00,22:00,Transfer to Menlo housing,travel
+2026-07-17,Open Sauce Industry Day (San Mateo),22:00,7:00,Quiet hours,quiet
+2026-07-18,Open Sauce Day 1 (Public),6:30,7:00,Wake up ☀️,logistics
+2026-07-18,Open Sauce Day 1 (Public),7:00,8:00,Breakfast + head to Open Sauce,food
+2026-07-18,Open Sauce Day 1 (Public),8:00,18:00,Booths open,activity
+2026-07-18,Open Sauce Day 1 (Public),12:00,13:30,Lunch (meal cards),food
+2026-07-18,Open Sauce Day 1 (Public),19:00,19:30,Group meet-up,logistics
+2026-07-18,Open Sauce Day 1 (Public),19:30,21:00,Back to Menlo,travel
+2026-07-18,Open Sauce Day 1 (Public),21:00,23:00,Dinner + activities,food
+2026-07-18,Open Sauce Day 1 (Public),23:00,6:30,Quiet hours,quiet
+2026-07-19,Open Sauce Day 2 (Public),6:30,7:00,Wake up,logistics
+2026-07-19,Open Sauce Day 2 (Public),7:00,8:00,Breakfast + head to Open Sauce,food
+2026-07-19,Open Sauce Day 2 (Public),8:00,18:00,Booths open,activity
+2026-07-19,Open Sauce Day 2 (Public),12:00,13:30,Lunch (meal cards),food
+2026-07-19,Open Sauce Day 2 (Public),18:30,21:00,Booth teardown,logistics
+2026-07-19,Open Sauce Day 2 (Public),21:00,22:30,Back to Menlo,travel
+2026-07-19,Open Sauce Day 2 (Public),23:00,0:30,Closing Ceremony + dinner 🌙,ceremony
+2026-07-20,Departure Day,0:30,8:00,Sleep,quiet
+2026-07-20,Departure Day,8:00,9:30,Pack + clean room,logistics
+2026-07-20,Departure Day,8:30,18:00,Airport send-offs,travel
+2026-07-20,Departure Day,9:30,19:00,Checkout desk,logistics
+2026-07-20,Departure Day,19:00,,Safe travels! 👋,marker

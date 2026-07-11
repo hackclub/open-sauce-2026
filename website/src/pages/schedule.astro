@@ -1,0 +1,382 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { getScheduleDays } from "../data/schedule";
+
+export const prerender = false;
+
+Astro.response.headers.set(
+    "Cache-Control",
+    "public, max-age=60, s-maxage=300",
+);
+
+const days = await getScheduleDays();
+
+// Opening Ceremony, July 14 6:00 PM PDT
+const EVENT_START_ISO = "2026-07-15T01:00:00Z";
+// Final project demos + voting ("ship it!"), July 16 4:00 PM PDT
+const SHIP_ISO = "2026-07-16T23:00:00Z";
+---
+
+<Layout>
+    <meta
+        name="description"
+        content="Attendee schedule for Hack Club Outpost, July 14–20 2026 in the San Francisco Bay Area."
+        slot="head"
+    />
+
+    <img src="/dividerstripped.svg" class="w-full h-8 md:h-auto object-cover" />
+
+    <main class="mx-auto max-w-3xl px-5 md:px-10 pt-10 pb-16 md:pt-14 md:pb-24">
+        <header class="text-center mb-10 md:mb-14">
+            <a href="/" aria-label="Outpost home" class="inline-block mb-4">
+                <img
+                    src="/outpost.png"
+                    alt="Outpost"
+                    class="h-16 md:h-24 w-auto mx-auto select-none hover:scale-102 transition"
+                />
+            </a>
+            <h1 class="germania text-4xl md:text-5xl text-[#3B312F]">
+                Schedule
+            </h1>
+            <img src="/dividermini.png" class="mx-auto -mt-2 mb-3 max-w-56" />
+            <p class="text-sm uppercase tracking-widest text-[#3B312F]/80">
+                July 14–20, 2026 · San Francisco Bay Area · All times PT
+            </p>
+
+            <div
+                data-countdown
+                data-start={EVENT_START_ISO}
+                data-ship={SHIP_ISO}
+                class="mt-6 hidden"
+            >
+                <p
+                    data-countdown-label
+                    class="germania text-2xl md:text-3xl text-[#3B312F] mb-3"
+                >
+                </p>
+                <div
+                    data-countdown-tiles
+                    class="flex justify-center gap-2 md:gap-3"
+                >
+                    {
+                        ["Days", "Hours", "Minutes", "Seconds"].map((unit) => (
+                            <div class="bg-[#3B312F] rounded px-3 py-2 md:px-5 md:py-3 min-w-16 md:min-w-20 -rotate-1 even:rotate-1">
+                                <p
+                                    data-unit={unit}
+                                    class="germania text-3xl md:text-4xl text-[#FE5100] tabular-nums"
+                                >
+                                    0
+                                </p>
+                                <p class="text-[10px] md:text-xs uppercase tracking-widest text-[#FCF3DE]/80">
+                                    {unit}
+                                </p>
+                            </div>
+                        ))
+                    }
+                </div>
+                <p
+                    data-countdown-done
+                    class="germania text-2xl md:text-3xl text-[#FE5100] hidden"
+                >
+                    Shipped! See you at Open Sauce!
+                </p>
+            </div>
+
+        </header>
+
+        {
+            days.map((day) => (
+                <section
+                    data-schedule-day
+                    data-date={day.date}
+                    data-grid-start={day.gridStartMin}
+                    data-grid-end={day.gridEndMin}
+                >
+                    {day.quietBefore && (
+                        <div class="relative py-10 md:py-14 px-8 md:px-16">
+                            <div class="flex items-center gap-3">
+                                <div class="flex-1 border-t-2 border-dashed border-[#3B312F]/30" />
+                                <span class="text-xs text-[#3B312F]/80 uppercase tracking-wider text-center">
+                                    {day.quietBefore.title} ·{" "}
+                                    {day.quietBefore.timeLabel}
+                                </span>
+                                <div class="flex-1 border-t-2 border-dashed border-[#3B312F]/30" />
+                            </div>
+                        </div>
+                    )}
+
+                    <div class="mb-3 flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                        <span class="germania bg-[#3B312F] text-[#FE5100] px-3 py-1 text-lg md:text-xl uppercase tracking-wider inline-block rounded -rotate-1">
+                            {day.weekdayLabel}
+                        </span>
+                        {day.dayLabel && (
+                            <span class="germania text-[#3B312F] text-lg md:text-xl">
+                                {day.dayLabel}
+                            </span>
+                        )}
+                    </div>
+
+                    <div class="relative mb-4" style={`height:${day.heightPx}px`}>
+                        {day.hours.map((h) => (
+                            <>
+                                <span
+                                    class="absolute left-0 w-[46px] text-right -translate-y-[9px] text-xs text-[#3B312F]/70 select-none"
+                                    style={`top:${h.topPx}px`}
+                                >
+                                    {h.label}
+                                </span>
+                                <div
+                                    class="absolute left-[58px] right-0 border-t border-[#3B312F]/15"
+                                    style={`top:${h.topPx}px`}
+                                />
+                            </>
+                        ))}
+
+                        <div class="absolute left-[58px] right-0 top-0 bottom-0">
+                            {day.events.map((e) => (
+                                <div
+                                    class="absolute z-[1]"
+                                    style={`top:${e.topPx}px;height:${e.heightPx}px;left:calc(${e.leftPct}% + 3px);width:calc(${e.widthPct}% - 6px)`}
+                                >
+                                    <div
+                                        class="h-full bg-[#FFFBEF] border-l-[3px] border-t-[3px] px-2 overflow-hidden flex flex-col justify-center relative"
+                                        style={`border-left-color:${e.border};border-top-color:${e.border};clip-path:polygon(0 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%)`}
+                                    >
+                                        <div
+                                            class="absolute inset-0 pointer-events-none"
+                                            style={`background:linear-gradient(to bottom, ${e.border}1f, transparent)`}
+                                        />
+                                        <span
+                                            class="text-xs font-semibold leading-tight relative"
+                                            style={`color:${e.text}`}
+                                        >
+                                            {e.title}
+                                        </span>
+                                        {e.heightPx >= 42 && (
+                                            <span
+                                                class="text-xs mt-0.5 relative"
+                                                style={`color:${e.text}`}
+                                            >
+                                                {e.timeLabel}
+                                            </span>
+                                        )}
+                                    </div>
+                                </div>
+                            ))}
+                        </div>
+
+                        {day.markers.map((m) => (
+                            <div
+                                class="absolute left-[58px] right-0 flex items-center z-10 -translate-y-1/2"
+                                style={`top:${m.topPx}px`}
+                            >
+                                <div class="flex-1 border-t-2 border-dashed border-[#FE5100]" />
+                                <span class="germania text-sm text-[#FE5100] uppercase tracking-wider px-2 py-0.5 whitespace-nowrap bg-[#FFFBEF] border border-[#FE5100] rounded">
+                                    {m.title}
+                                </span>
+                            </div>
+                        ))}
+
+                        <div
+                            data-now-line
+                            class="absolute left-0 right-0 z-20 hidden items-center -translate-y-1/2 pointer-events-none"
+                        >
+                            <span class="germania bg-[#FE5100] text-[#FCF3DE] text-xs uppercase tracking-widest px-1.5 py-0.5 rounded-sm shadow">
+                                Now
+                            </span>
+                            <div class="flex-1 border-t-2 border-[#FE5100]" />
+                            <div class="w-2 h-2 rounded-full bg-[#FE5100]" />
+                        </div>
+                    </div>
+
+                    {day.quietAfter && (
+                        <div class="relative py-10 md:py-14 px-8 md:px-16">
+                            <div class="flex items-center gap-3">
+                                <div class="flex-1 border-t-2 border-dashed border-[#3B312F]/30" />
+                                <span class="text-xs text-[#3B312F]/80 uppercase tracking-wider text-center">
+                                    {day.quietAfter.title} ·{" "}
+                                    {day.quietAfter.timeLabel}
+                                </span>
+                                <div class="flex-1 border-t-2 border-dashed border-[#3B312F]/30" />
+                            </div>
+                        </div>
+                    )}
+                </section>
+            ))
+        }
+
+        <footer class="text-center mt-12 space-y-4">
+            <p class="text-xs text-[#3B312F]/70 uppercase tracking-wider">
+                Schedule is approximate and subject to change
+            </p>
+            <a href="/" class="inline-block">
+                <p
+                    class="germania text-2xl px-6 py-2 bg-[#3B312F] text-[#FEAB01] rounded hover:scale-105 transition duration-150 striped"
+                >
+                    BACK TO OUTPOST
+                </p>
+            </a>
+        </footer>
+    </main>
+</Layout>
+
+<script>
+    const PX_PER_MIN = 56 / 60;
+    const DAY_MS = 24 * 60 * 60 * 1000;
+
+    interface PTNow {
+        date: string;
+        minutes: number;
+    }
+
+    const ptFormat = new Intl.DateTimeFormat("en-CA", {
+        timeZone: "America/Los_Angeles",
+        year: "numeric",
+        month: "2-digit",
+        day: "2-digit",
+        hour: "2-digit",
+        minute: "2-digit",
+        hour12: false,
+    });
+
+    // ?now=2026-07-15T16:00 lets staff preview the live line + countdown at any PT wall time
+    const NOW_OVERRIDE = (() => {
+        const raw = new URLSearchParams(location.search).get("now");
+        const m = raw?.match(/^(\d{4}-\d{2}-\d{2})T(\d{1,2}):(\d{2})$/);
+        if (!m) return null;
+        return { date: m[1], hours: Number(m[2]), minutes: Number(m[3]) };
+    })();
+
+    function ptNow(): PTNow {
+        if (NOW_OVERRIDE)
+            return {
+                date: NOW_OVERRIDE.date,
+                minutes: NOW_OVERRIDE.hours * 60 + NOW_OVERRIDE.minutes,
+            };
+        const parts: Record<string, string> = {};
+        for (const p of ptFormat.formatToParts(new Date()))
+            parts[p.type] = p.value;
+        return {
+            date: `${parts.year}-${parts.month}-${parts.day}`,
+            minutes: (Number(parts.hour) % 24) * 60 + Number(parts.minute),
+        };
+    }
+
+    function nextDate(date: string): string {
+        const [y, mo, d] = date.split("-").map(Number);
+        return new Date(Date.UTC(y, mo - 1, d) + DAY_MS)
+            .toISOString()
+            .slice(0, 10);
+    }
+
+    let scrolled = false;
+
+    function updateNowLines() {
+        const now = ptNow();
+        for (const section of document.querySelectorAll<HTMLElement>(
+            "[data-schedule-day]",
+        )) {
+            const date = section.dataset.date!;
+            const gridStart = Number(section.dataset.gridStart);
+            const gridEnd = Number(section.dataset.gridEnd);
+            const line = section.querySelector<HTMLElement>("[data-now-line]");
+            if (!line) continue;
+
+            let minutes: number | null = null;
+            if (now.date === date) minutes = now.minutes;
+            else if (gridEnd > 24 * 60 && now.date === nextDate(date))
+                minutes = now.minutes + 24 * 60;
+
+            if (
+                minutes !== null &&
+                minutes >= gridStart &&
+                minutes <= gridEnd
+            ) {
+                line.style.top = `${(minutes - gridStart) * PX_PER_MIN}px`;
+                line.classList.remove("hidden");
+                line.classList.add("flex");
+                if (!scrolled) {
+                    scrolled = true;
+                    line.scrollIntoView({ block: "center" });
+                }
+            } else {
+                line.classList.add("hidden");
+                line.classList.remove("flex");
+            }
+        }
+    }
+
+    updateNowLines();
+    setInterval(updateNowLines, 30 * 1000);
+
+    // --- Countdown to start → countdown to ship ---
+    const countdown = document.querySelector<HTMLElement>("[data-countdown]");
+    if (countdown) {
+        const startAt = Date.parse(countdown.dataset.start!);
+        const shipAt = Date.parse(countdown.dataset.ship!);
+        const label = countdown.querySelector<HTMLElement>(
+            "[data-countdown-label]",
+        )!;
+        const tiles = countdown.querySelector<HTMLElement>(
+            "[data-countdown-tiles]",
+        )!;
+        const doneMsg = countdown.querySelector<HTMLElement>(
+            "[data-countdown-done]",
+        )!;
+        const unitEls = new Map(
+            [...countdown.querySelectorAll<HTMLElement>("[data-unit]")].map(
+                (el) => [el.dataset.unit!, el],
+            ),
+        );
+
+        // The event runs in July, so PT is always PDT (UTC-7) here
+        const overrideEpoch = NOW_OVERRIDE
+            ? Date.UTC(
+                  Number(NOW_OVERRIDE.date.slice(0, 4)),
+                  Number(NOW_OVERRIDE.date.slice(5, 7)) - 1,
+                  Number(NOW_OVERRIDE.date.slice(8, 10)),
+                  NOW_OVERRIDE.hours + 7,
+                  NOW_OVERRIDE.minutes,
+              )
+            : null;
+        const loadedAt = Date.now();
+        const nowMs = () =>
+            overrideEpoch !== null
+                ? overrideEpoch + (Date.now() - loadedAt)
+                : Date.now();
+
+        function tickCountdown() {
+            const now = nowMs();
+            countdown!.classList.remove("hidden");
+
+            if (now >= shipAt) {
+                label.classList.add("hidden");
+                tiles.classList.add("hidden");
+                doneMsg.classList.remove("hidden");
+                return;
+            }
+
+            const toStart = now < startAt;
+            label.textContent = toStart
+                ? "Countdown to start"
+                : "Countdown to ship";
+
+            const target = toStart ? startAt : shipAt;
+            let s = Math.max(0, Math.floor((target - now) / 1000));
+            const d = Math.floor(s / 86400);
+            s -= d * 86400;
+            const h = Math.floor(s / 3600);
+            s -= h * 3600;
+            const m = Math.floor(s / 60);
+            s -= m * 60;
+            const pad = (n: number) => String(n).padStart(2, "0");
+            unitEls.get("Days")!.textContent = String(d);
+            unitEls.get("Hours")!.textContent = pad(h);
+            unitEls.get("Minutes")!.textContent = pad(m);
+            unitEls.get("Seconds")!.textContent = pad(s);
+        }
+
+        tickCountdown();
+        setInterval(tickCountdown, 1000);
+    }
+</script>
